@@ -4,7 +4,7 @@
 **License:** MIT (`LICENSE`)  
 **Last Updated:** December 25, 2026
 
-This repository is the canonical master index of **30 undefeated, independently verified** mathematical results — **19 completely closed open problems**, **3 major partial closures**, and **8 certified world records & exact boundary extensions** — produced in an AI-assisted mathematical discovery and formal-verification workflow on a single consumer laptop (Apple M5, 16 GB RAM).
+This repository is the canonical master index of **31 undefeated, independently verified** mathematical results — **20 completely closed open problems**, **3 major partial closures**, and **8 certified world records & exact boundary extensions** — produced in an AI-assisted mathematical discovery and formal-verification workflow on a single consumer laptop (Apple M5, 16 GB RAM).
 
 Entries are organized by **mathematical prominence, venue prestige, and broad significance**, with flagship breakthroughs on classic problems and top-tier journals highlighted first and narrower specialist resolutions cataloged below.
 
@@ -21,39 +21,46 @@ Every repository in this registry ships with:
 
 ---
 
-## I. Flagship Highlights: Classic Problems & Top-Tier Journals (5 Repositories)
+## I. Flagship Highlights: Classic Problems & Top-Tier Journals (6 Repositories)
 
-Headline resolutions of published open problems in flagship journals (*JMAA*, *Crelle*) and undefeated certified records on iconic multi-decade open problems (Erdős, Moser, Bressan).
+Headline resolutions of published open problems in flagship journals (*Proc. AMS*, *JMAA*, *Crelle*) and undefeated certified records on iconic multi-decade open problems (Erdős, Moser, Bressan).
 
-### 1. Converse Dini Theorem for Ordered Banach Spaces — *Complete Resolution*
+### 1. Failure of Neumann Domain Monotonicity (*Proc. AMS* 2025) — *Complete Resolution*
+- **Source:** Pedro Freitas & James B. Kennedy, Section 5, Question 5.5, *Proceedings of the American Mathematical Society* **153** (2025), 5315–5328 (`DOI: 10.1090/proc/17394`, `arXiv:2307.06593v2`)
+- **In plain terms:** For Dirichlet (clamped-drum) eigenvalues, enlarging a drum always lowers its pitches: $\lambda_k(\Omega_2) \le \lambda_k(\Omega_1)$. For Neumann (free-boundary) eigenvalues, monotonicity fails, so Freitas and Kennedy asked whether the worst-case ratio $\beta_{k,d} = \inf\{\mu_k(\Omega_1)/\mu_k(\Omega_2)\}$ stays strictly positive when the inner domain $\Omega_1 \subset \Omega_2$ is convex and $\Omega_2$ is any bounded Lipschitz domain.
+- **Result:** Complete negative resolution — proved $\beta_{k,d} = 0$ for every integer $k \ge 1$ and every dimension $d \ge 2$ (contrasting with $\beta_{k,1} = 1$) via an explicit narrowing exponential double-trumpet $\Omega_2(M,\varepsilon) \supset \Omega_1$ achieving $\mu_k(\Omega_1)/\mu_k(\Omega_2) \le 2k^2\pi^2/M^2 \to 0$.
+- **Verification:** `14` standalone Lean 4 theorems (`0` warnings), exact SymPy algebra, independent 1D and physical-coordinate 2D FEM checks, and `7/7` Red-Beam controls.
+- **Repository:** [freitas-kennedy-neumann-monotonicity](https://github.com/pranavbijwe/freitas-kennedy-neumann-monotonicity)
+
+### 2. Converse Dini Theorem for Ordered Banach Spaces — *Complete Resolution*
 - **Source:** Jochen Glück, Open Problem `op:dini-normal`, *Journal of Mathematical Analysis and Applications* **551(2)** (2025), 129694 (`arXiv:2409.19768v1`)
 - **In plain terms:** Dini's classical theorem says an increasing sequence of functions converging pointwise to a continuous limit must converge uniformly. In infinite-dimensional ordered Banach spaces, when does weak convergence of increasing nets force norm convergence? Glück proved that a "normal" positive cone is sufficient and asked whether it is also necessary.
 - **Result:** Complete affirmative resolution — every non-normal closed pointed cone admits a **uniformly norm-bounded** increasing weakly convergent net that fails to converge in norm (closing both `op:dini-normal` and Glück's companion remark on his $\ell^1$ cone) via Rosenthal's $\ell^1$ theorem and Bessaga–Pełczyński block selection.
 - **Verification:** `28` standalone Lean 4 theorems (`0` warnings), exact $\mathbb{Q}$ verifier (`2` models + `10/10` Red-Beam controls).
 - **Repository:** [glueck-converse-dini-normal-cone](https://github.com/pranavbijwe/glueck-converse-dini-normal-cone)
 
-### 2. Moser's Cube Problem (1966) / Erdős #185 — *Undefeated World Records (n = 8–16)*
+### 3. Moser's Cube Problem (1966) / Erdős #185 — *Undefeated World Records (n = 8–16)*
 - **Source:** Leo Moser (1966) / Paul Erdős Problem #185 / Polymath1 (2010) / OEIS A003142
 - **In plain terms:** What is the largest subset of the $n$-dimensional $3 \times 3 \times \cdots \times 3$ grid that contains no three points in a straight line (a high-dimensional generalization of Tic-Tac-Toe)? Attacked by Terence Tao's Polymath1 collaboration in 2010.
 - **Result:** Certified improvements over every published Polymath1 (2010) lower bound across **9 consecutive dimensions ($n = 8$ through $n = 16$)**, with gains from `+6` to `+350` points.
 - **Verification:** Exact 95.3-billion-line C++20 verification replay + `18` standalone Lean 4 kernel theorems.
 - **Repository:** [moser-cube-records](https://github.com/pranavbijwe/moser-cube-records)
 
-### 3. Bressan's Fire Confinement Problem (\$500 Prize Problem) — *Undefeated World Record*
+### 4. Bressan's Fire Confinement Problem (\$500 Prize Problem) — *Undefeated World Record*
 - **Source:** Alberto Bressan, Fire Confinement Prize Problem (PDE / Geometric Control)
 - **In plain terms:** A circular wildfire expands outward at speed `1`, while a firefighter builds a barrier curve at speed $\sigma$. How fast must the firefighter build to successfully enclose the fire? Determining the exact threshold $\sigma^*$ carries a \$500 prize.
 - **Result:** Unconditional computer-assisted lower bound $\Lambda \ge 833/500 = 1.6660$, beating Bressan's published `1.6625` barrier.
 - **Verification:** `26,296` leaves certified with 256-bit Arb and 256-bit `mpmath.iv`, exact rational BV dual multiplier, and `20` standalone Lean 4 theorems.
 - **Repository:** [bressan-fire-confinement-record](https://github.com/pranavbijwe/bressan-fire-confinement-record)
 
-### 4. Moser's Proper-Motion $\mathrm{SE}(2)$ Worm Problem (1966) — *Undefeated World Record*
+### 5. Moser's Proper-Motion $\mathrm{SE}(2)$ Worm Problem (1966) — *Undefeated World Record*
 - **Source:** Leo Moser (1966) — Discrete Geometry (proper rigid motions without reflections)
 - **In plain terms:** What is the smallest planar shape (a "blanket") that can cover every unit-length curve ("worm") using only rotations and translations?
 - **Result:** Certified exact rational hexagon upper bound $M_S < 0.248489$ (`0.2484889998693432`), improving Tomás Correia's December 19, 2026 Zenodo record (`0.248489999505`).
 - **Verification:** `142,786` zero-float exact rational branch-and-bound leaves + `15` standalone Lean 4 geometry theorems + `5/5` Red-Beam controls.
 - **Repository:** [moser-worm-se2-record](https://github.com/pranavbijwe/moser-worm-se2-record)
 
-### 5. Moment Positivity on Unbounded Intervals (*Crelle* 2025) — *Complete Classification*
+### 6. Moment Positivity on Unbounded Intervals (*Crelle* 2025) — *Complete Classification*
 - **Source:** Zsolt Páles & Tomasz Szostok, Remark after Theorem 14, *Journal für die reine und angewandte Mathematik (Crelle)* (2025)
 - **In plain terms:** Higher-order convexity inequalities can be tested by checking positivity of polynomial moments. In a 2025 *Crelle* paper, Páles and Szostok left open exactly when moment positivity remains necessary on intervals unbounded below.
 - **Result:** Complete sharp classification: moment positivity is necessary on unbounded-below intervals if and only if $n - m \le 2$.
