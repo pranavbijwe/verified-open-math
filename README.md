@@ -2,9 +2,9 @@
 
 **Author:** Pranav Bijwe  
 **License:** MIT (`LICENSE`)  
-**Last Updated:** December 25, 2026
+**Last Updated:** December 26, 2026
 
-This repository is the canonical master index of **36 undefeated, independently verified** mathematical results — **23 completely closed open problems**, **5 major partial closures**, and **8 certified world records & exact boundary extensions** — produced in an AI-assisted mathematical discovery and formal-verification workflow on a single consumer laptop (Apple M5, 16 GB RAM).
+This repository is the canonical master index of **37 undefeated, independently verified** mathematical results — **24 completely closed open problems**, **5 major partial closures**, and **8 certified world records & exact boundary extensions** — produced in an AI-assisted mathematical discovery and formal-verification workflow on a single consumer laptop (Apple M5, 16 GB RAM).
 
 Entries are organized by **mathematical prominence, venue prestige, and broad significance**, with flagship breakthroughs on classic problems and top-tier journals highlighted first and narrower specialist resolutions cataloged below.
 
@@ -21,74 +21,81 @@ Every repository in this registry ships with:
 
 ---
 
-## I. Flagship Highlights: Classic Problems & Top-Tier Journals (10 Repositories)
+## I. Flagship Highlights: Classic Problems & Top-Tier Journals (11 Repositories)
 
-Headline resolutions of published open problems in flagship journals (*JCTB*, *Proc. AMS*, *Bull. LMS*, *JMAA*, *Crelle*) and undefeated certified records on iconic multi-decade open problems (Erdős, Moser, Bressan).
+Headline resolutions of published open problems in flagship journals (*Adv. Math.*, *JCTB*, *Proc. AMS*, *Bull. LMS*, *JMAA*, *Crelle*) and undefeated certified records on iconic multi-decade open problems (Erdős, Moser, Bressan).
 
-### 1. Sharp Khintchine Constants for Martingales (*Proc. AMS* 2026) — *Complete Disproof*
+### 1. Realizability of Totally Nonnegative Matrices by Wupho Posets (*Adv. Math.* 2026) — *Complete Finite-vs-Infinite Dichotomy*
+- **Source:** Petter Brändén & Leonardo Saud Maia Leite, Section 5, Problem `TNTUTNP`, *Advances in Mathematics* **487** (2026), 110760 (`DOI: 10.1016/j.aim.2025.110760`, `arXiv:2412.06595v3`)
+- **In plain terms:** In a weak upper homogeneous (wupho) poset, every element at the same level has the same number of elements above it at every higher level, forming a triangular matrix of upper counts $\overline{R}(P)$. Brändén and Saud Maia Leite asked whether every totally nonnegative, row-nonincreasing integer matrix arises from a wupho poset.
+- **Result:** Complete sharp dichotomy across all $`N \in \mathbb{N} \cup \{\infty\}`$ — for **finite $`N`$**, the answer is **YES** (characterized completely by row monotonicity alone; total nonnegativity is unnecessary, while multiple minima are provably required); for **infinite $`N = \infty`$**, the answer is **NO even under total nonnegativity**, witnessed by the explicit infinite $\mathrm{TN}$ matrix with rows $[1], [2,1], [3,2,1], [3,2,2,1], \ldots$ via a 3-line Whitney bidiagonal $\mathrm{TN}$ reduction and a stabilizing-pair pigeonhole proof.
+- **Verification:** `41` standalone zero-Mathlib Lean 4 theorems (`0` warnings, `0` `native_decide`, certifying abstract row-monotonicity, explicit 24-element $`\mathrm{TN}`$ and 6-element non-$`\mathrm{TN}`$ posets, general Whitney bidiagonal identity for all $`n,k`$, and the stabilizing-pair contradiction), exact verifier (`16/16` adversarial + `120/120` random matrices, all `48,619` Bareiss minors up to $`9 \times 9`$, CP-SAT $`R^{(4)}/R^{(5)}`$ diagnostics, `11/11` Red-Beam controls).
+- **Repository:** [branden-leite-wupho-tn-dichotomy](https://github.com/pranavbijwe/branden-leite-wupho-tn-dichotomy)
+
+### 2. Sharp Khintchine Constants for Martingales (*Proc. AMS* 2026) — *Complete Disproof*
 - **Source:** Grigori A. Karagulyan, Section 5, Problem 1 & Inequality (1.14), *Proceedings of the American Mathematical Society* **154** (2026), 267–281 (`DOI: 10.1090/proc/17420`, `arXiv:2401.16153v1`)
 - **In plain terms:** For $p \ge 3$, classical Khintchine inequalities for martingales and Haar sums are sharpest at the Gaussian constant $B_p = \lVert Z \rVert_p$. Karagulyan proved that Haar sums attain the universal martingale constant $A_p$ for all $p > 2$ and asked whether the Gaussian constant $B_p$ still holds across the gap $2 < p < 3$.
 - **Result:** Complete negative resolution — constructed an explicit 4-level mean-zero rational Haar martingale (`16` dyadic leaves) with $\lVert S(M) \rVert_\infty^2 = 2499992003/2500000000 < 1$ that strictly violates (1.14) and its general martingale counterpart (1.13) at $p = 21/10$ by $\lVert M \rVert_p^p - B_p^p \lVert S(M) \rVert_\infty^p \ge 0.0003525692559411823 > 0$ (and across $p \in [2.01, 2.13]$, while obeying (1.14) at $p = 2, 3, 4, 6$), proving $A_p = A_p(\mathrm{Haar}) > B_p$ in $2 < p < 3$.
 - **Verification:** `36` standalone zero-Mathlib Lean 4 theorems (`0` warnings, `0` `native_decide`, certifying all 16 leaves, Parseval, $\lVert S(M) \rVert_\infty < 1$, exact integer 10th-power lower bound $\lVert M \rVert_{21/10}^{21/10} \ge 1.03869925$, and $p = 2, 4$ controls), 256-bit `mpmath.iv` certification, and `7/7` Red-Beam controls.
 - **Repository:** [karagulyan-haar-khintchine-counterexample](https://github.com/pranavbijwe/karagulyan-haar-khintchine-counterexample)
 
-### 2. Complex Anisotropic Littlewood & Steinhaus Threshold (*Proc. AMS* 2025) — *Exact Threshold & Region CII Subregion*
+### 3. Complex Anisotropic Littlewood & Steinhaus Threshold (*Proc. AMS* 2025) — *Exact Threshold & Region CII Subregion*
 - **Source:** N. Caro-Montoya, D. Núñez-Alarcón, & D. Serrano-Rodríguez, Section 1, Problem 2, *Proceedings of the American Mathematical Society* **153** (2025), 5053–5067 (`DOI: 10.1090/proc/17367`, `arXiv:2407.06804v3`)
 - **In plain terms:** Littlewood's $`4/3`$ inequality bounds bilinear forms by mixed $`\ell_a, \ell_b`$ norms. In the complex setting, Caro-Montoya et al. left open the sharp constants $`\mathsf{L}^{\mathbb{C}}_{a,b}`$ across Region $`\mathsf{CII}`$ ($`1 < 1/a + 1/b \le 3/2`$) and the Steinhaus Khintchine constants $`\mathsf{S}_r`$ for $`r > 2`$.
 - **Result:** Proved the exact sharp Steinhaus threshold $`\mathsf{S}_r = 1 \iff r \ge \rho = \ln 2 / \ln(4/\pi) \approx 2.86940859`$, and by Proposition 2.4 interpolation established $`\mathsf{L}^{\mathbb{C}}_{a,b} = 1`$ on the entire new exact subregion $`1 < 1/a + 1/b \le 1 + 1/\rho \approx 1.34850387`$ of Region $`\mathsf{CII}`$ (with the complementary strip $`1 + 1/\rho < 1/a + 1/b \le 3/2`$ remaining open).
 - **Verification:** `26` standalone zero-Mathlib Lean 4 theorems (`0` warnings, `0` `native_decide`, kernel-checking the pentagon convex-hull geometry, quartic small $`x`$ proof, and exact $`\pi`$ power bounds), 256-bit `mpmath.iv` AGM/convexity certification, Bessel $`J_0`$ cross-check, and `7/7` Red-Beam controls.
 - **Repository:** [caromontoya-steinhaus-littlewood-region](https://github.com/pranavbijwe/caromontoya-steinhaus-littlewood-region)
 
-### 3. Oriented Hamilton Paths in Digraphs (*JCTB* Oct 2026) — *Counterexample & Classification*
+### 4. Oriented Hamilton Paths in Digraphs (*JCTB* Oct 2026) — *Counterexample & Classification*
 - **Source:** Louis DeBiasio & Andrew Treglown, Section 4, Problem 4.3, *Journal of Combinatorial Theory, Series B* **183** (2026) (`DOI: 10.1016/j.jctb.2026.10.004`, `arXiv:2505.09793v2`)
 - **In plain terms:** DeBiasio and Treglown asked whether every $n$-vertex digraph with minimum total degree $\delta(G) \ge n - 1$ contains every possible orientation of a Hamilton path, except for one known family $F_{2m+1}$ and Grünbaum's three exceptional tournaments ($n = 3, 5, 7$).
 - **Result:** Strictly disproved the universal statement ("For all $n \ge 2$") via the extremal 7-vertex digraph $G_7 = C_3[\overline{K}_2, \overline{K}_2, \overline{K}_2] + z$ (with universal bidirectional vertex $z$), backed by a 10-line computer-free proof. $G_7$ satisfies both $\delta(G_7) = 6 = n - 1$ and stronger semi-degree $\delta^0(G_7) = 3$, misses strictly the two anti-directed Hamilton paths (`62/64` orientations present), is edge-minimal and edge-maximal, and completes the exact 3-class classification $\{F_7, G_7, QR_7\}$ at $n = 7$. (The cases of even $n$ and sufficiently large $n$ remain open.)
 - **Verification:** `42` standalone zero-Mathlib Lean 4 theorems (`0` warnings, `0` `native_decide`), exhaustive $7! \times 2^6$ exact verifier + `9/9` Red-Beam controls.
 - **Repository:** [debiasio-treglown-jctb-g7-counterexample](https://github.com/pranavbijwe/debiasio-treglown-jctb-g7-counterexample)
 
-### 4. Failure of Neumann Domain Monotonicity (*Proc. AMS* 2025) — *Complete Resolution*
+### 5. Failure of Neumann Domain Monotonicity (*Proc. AMS* 2025) — *Complete Resolution*
 - **Source:** Pedro Freitas & James B. Kennedy, Section 5, Question 5.5, *Proceedings of the American Mathematical Society* **153** (2025), 5315–5328 (`DOI: 10.1090/proc/17394`, `arXiv:2307.06593v2`)
 - **In plain terms:** For Dirichlet (clamped-drum) eigenvalues, enlarging a drum always lowers its pitches: $\lambda_k(\Omega_2) \le \lambda_k(\Omega_1)$. For Neumann (free-boundary) eigenvalues, monotonicity fails, so Freitas and Kennedy asked whether the worst-case ratio $\beta_{k,d} = \inf\{\mu_k(\Omega_1)/\mu_k(\Omega_2)\}$ stays strictly positive when the inner domain $\Omega_1 \subset \Omega_2$ is convex and $\Omega_2$ is any bounded Lipschitz domain.
 - **Result:** Complete negative resolution — proved $\beta_{k,d} = 0$ for every integer $k \ge 1$ and every dimension $d \ge 2$ (contrasting with $\beta_{k,1} = 1$) via an explicit narrowing exponential double-trumpet $\Omega_2(M,\varepsilon) \supset \Omega_1$ achieving $\mu_k(\Omega_1)/\mu_k(\Omega_2) \le 2k^2\pi^2/M^2 \to 0$.
 - **Verification:** `14` standalone Lean 4 theorems (`0` warnings), exact SymPy algebra, independent 1D and physical-coordinate 2D FEM checks, and `7/7` Red-Beam controls.
 - **Repository:** [freitas-kennedy-neumann-monotonicity](https://github.com/pranavbijwe/freitas-kennedy-neumann-monotonicity)
 
-### 5. Strict Log-Convexity of Even Laplace–Pólya Numbers (*Bull. LMS* 2025) — *Complete Resolution*
+### 6. Strict Log-Convexity of Even Laplace–Pólya Numbers (*Bull. LMS* 2025) — *Complete Resolution*
 - **Source:** Gergely Ambrus & Barnabás Gárgyán, Section 4 Conjecture, *Bulletin of the London Mathematical Society* (`DOI: 10.1112/blms.70157`, `arXiv:2412.12835v3`)
 - **In plain terms:** The Laplace–Pólya integrals $J_n(r) = \frac{1}{\pi}\int_{-\infty}^{\infty} (\frac{\sin t}{t})^n \cos(rt)\,dt$ measure central hyperplane slices of the $n$-dimensional unit hypercube and normalized central Eulerian numbers. Ambrus and Gárgyán conjectured that the even sequence $(f(2p))_{p \ge 2}$ is log-convex ($f(2p-2)f(2p+2) \ge f(2p)^2$ for all $p \ge 3$).
 - **Result:** Complete affirmative resolution (in strict form $f(2p-2)f(2p+2) > f(2p)^2$ for every $p \ge 3$) via **two independent proofs**: (i) a 100% self-contained explicit $O(n^{-3})$ central Laplace asymptotic for all even $n \ge 200$ paired with exact rational checks for $3 \le p \le 104$, and (ii) a 3-line corollary from Lesieur–Nicolas (1992).
 - **Verification:** `28` standalone zero-Mathlib Lean 4 theorems (`0` warnings), exact `Fraction` & 80-digit `mpmath` quadrature checks (`< 10^{-60}` error), and `7/7` Red-Beam controls.
 - **Repository:** [ambrus-gargyan-laplace-polya-log-convexity](https://github.com/pranavbijwe/ambrus-gargyan-laplace-polya-log-convexity)
 
-### 6. Converse Dini Theorem for Ordered Banach Spaces — *Complete Resolution*
+### 7. Converse Dini Theorem for Ordered Banach Spaces — *Complete Resolution*
 - **Source:** Jochen Glück, Open Problem `op:dini-normal`, *Journal of Mathematical Analysis and Applications* **551(2)** (2025), 129694 (`arXiv:2409.19768v1`)
 - **In plain terms:** Dini's classical theorem says an increasing sequence of functions converging pointwise to a continuous limit must converge uniformly. In infinite-dimensional ordered Banach spaces, when does weak convergence of increasing nets force norm convergence? Glück proved that a "normal" positive cone is sufficient and asked whether it is also necessary.
 - **Result:** Complete affirmative resolution — every non-normal closed pointed cone admits a **uniformly norm-bounded** increasing weakly convergent net that fails to converge in norm (closing both `op:dini-normal` and Glück's companion remark on his $\ell^1$ cone) via Rosenthal's $\ell^1$ theorem and Bessaga–Pełczyński block selection.
 - **Verification:** `28` standalone Lean 4 theorems (`0` warnings), exact $\mathbb{Q}$ verifier (`2` models + `10/10` Red-Beam controls).
 - **Repository:** [glueck-converse-dini-normal-cone](https://github.com/pranavbijwe/glueck-converse-dini-normal-cone)
 
-### 7. Moser's Cube Problem (1966) / Erdős #185 — *Undefeated World Records (n = 8–16)*
+### 8. Moser's Cube Problem (1966) / Erdős #185 — *Undefeated World Records (n = 8–16)*
 - **Source:** Leo Moser (1966) / Paul Erdős Problem #185 / Polymath1 (2010) / OEIS A003142
 - **In plain terms:** What is the largest subset of the $n$-dimensional $3 \times 3 \times \cdots \times 3$ grid that contains no three points in a straight line (a high-dimensional generalization of Tic-Tac-Toe)? Attacked by Terence Tao's Polymath1 collaboration in 2010.
 - **Result:** Certified improvements over every published Polymath1 (2010) lower bound across **9 consecutive dimensions ($n = 8$ through $n = 16$)**, with gains from `+6` to `+350` points.
 - **Verification:** Exact 95.3-billion-line C++20 verification replay + `18` standalone Lean 4 kernel theorems.
 - **Repository:** [moser-cube-records](https://github.com/pranavbijwe/moser-cube-records)
 
-### 8. Bressan's Fire Confinement Problem (\$500 Prize Problem) — *Undefeated World Record*
+### 9. Bressan's Fire Confinement Problem (\$500 Prize Problem) — *Undefeated World Record*
 - **Source:** Alberto Bressan, Fire Confinement Prize Problem (PDE / Geometric Control)
 - **In plain terms:** A circular wildfire expands outward at speed `1`, while a firefighter builds a barrier curve at speed $\sigma$. How fast must the firefighter build to successfully enclose the fire? Determining the exact threshold $\sigma^*$ carries a \$500 prize.
 - **Result:** Unconditional computer-assisted lower bound $\Lambda \ge 833/500 = 1.6660$, beating Bressan's published `1.6625` barrier.
 - **Verification:** `26,296` leaves certified with 256-bit Arb and 256-bit `mpmath.iv`, exact rational BV dual multiplier, and `20` standalone Lean 4 theorems.
 - **Repository:** [bressan-fire-confinement-record](https://github.com/pranavbijwe/bressan-fire-confinement-record)
 
-### 9. Moser's Proper-Motion $\mathrm{SE}(2)$ Worm Problem (1966) — *Undefeated World Record*
+### 10. Moser's Proper-Motion $\mathrm{SE}(2)$ Worm Problem (1966) — *Undefeated World Record*
 - **Source:** Leo Moser (1966) — Discrete Geometry (proper rigid motions without reflections)
 - **In plain terms:** What is the smallest planar shape (a "blanket") that can cover every unit-length curve ("worm") using only rotations and translations?
 - **Result:** Certified exact rational hexagon upper bound $M_S < 0.248489$ (`0.2484889998693432`), improving Tomás Correia's December 19, 2026 Zenodo record (`0.248489999505`).
 - **Verification:** `142,786` zero-float exact rational branch-and-bound leaves + `15` standalone Lean 4 geometry theorems + `5/5` Red-Beam controls.
 - **Repository:** [moser-worm-se2-record](https://github.com/pranavbijwe/moser-worm-se2-record)
 
-### 10. Moment Positivity on Unbounded Intervals (*Crelle* 2025) — *Complete Classification*
+### 11. Moment Positivity on Unbounded Intervals (*Crelle* 2025) — *Complete Classification*
 - **Source:** Zsolt Páles & Tomasz Szostok, Remark after Theorem 14, *Journal für die reine und angewandte Mathematik (Crelle)* (2025)
 - **In plain terms:** Higher-order convexity inequalities can be tested by checking positivity of polynomial moments. In a 2025 *Crelle* paper, Páles and Szostok left open exactly when moment positivity remains necessary on intervals unbounded below.
 - **Result:** Complete sharp classification: moment positivity is necessary on unbounded-below intervals if and only if $n - m \le 2$.
