@@ -4,7 +4,7 @@
 **License:** MIT (`LICENSE`)  
 **Last Updated:** December 29, 2026
 
-This repository is the canonical master index of **43 undefeated, independently verified** mathematical results — **29 completely closed open problems**, **6 major partial closures**, and **8 certified world records & exact boundary extensions** — produced in an AI-assisted mathematical discovery and formal-verification workflow on a single consumer laptop (Apple M5, 16 GB RAM).
+This repository is the canonical master index of **44 undefeated, independently verified** mathematical results — **30 completely closed open problems**, **6 major partial closures**, and **8 certified world records & exact boundary extensions** — produced in an AI-assisted mathematical discovery and formal-verification workflow on a single consumer laptop (Apple M5, 16 GB RAM).
 
 Entries are organized by **mathematical prominence, venue prestige, and broad significance**, with flagship breakthroughs on classic problems and top-tier journals highlighted first and narrower specialist resolutions cataloged below.
 
@@ -21,7 +21,7 @@ Every repository in this registry ships with:
 
 ---
 
-## I. Flagship Highlights: Classic Problems & Top-Tier Journals (17 Repositories)
+## I. Flagship Highlights: Classic Problems & Top-Tier Journals (18 Repositories)
 
 Headline resolutions of published open problems in flagship journals (*Adv. Math.*, *Trans. AMS*, *Israel J. Math.*, *DCG*, *SIMAX*, *JCTB*, *Proc. AMS*, *Mathematika*, *Combinatorial Theory*, *JMAA*, *Crelle*) and undefeated certified records on iconic multi-decade open problems (Erdős, Moser, Bressan).
 
@@ -143,6 +143,13 @@ Headline resolutions of published open problems in flagship journals (*Adv. Math
 - **Result:** Complete disproof for $`d = 3`$ — constructed a strictly increasing sequence of odd prime powers $`q_k = p_k^2 \equiv 1 \pmod{3}`$ and maximal cliques $`C_k \subset GP(q_k^3, 3)`$ with $`|C_k|/q_k \to 1/2 \notin \{0\} \cup \{3^{-j} : j \ge 0\}`$ by combining Martin–Yip's character-sum estimate with the prime number theorem in arithmetic progressions. Replacing $`1/2`$ by any $`\lambda > 0`$ further shows that the $`d = 3`$ limit-point spectrum contains the entire ray $`[0, \infty)`$.
 - **Verification:** `11` standalone zero-Mathlib Lean 4 core-lemma theorems (`0` warnings, `0` `sorry`, `0` custom axioms, certifying the divisibility congruences, strict monotonicity, and exact integer $`k \ge 11`$ thresholds; character-sum inputs and PNT-in-AP proved in `PROOF.md`), exhaustive finite-field clique verifier scanning up to `24,137,569` vertices ($`p = 5, 11, 17`$), and `6/6` planted-error Red-Beam controls.
 - **Repository:** [martin-yip-paley-cliques-disproof](https://github.com/pranavbijwe/martin-yip-paley-cliques-disproof)
+
+### 18. $F$-Purity of Odd Anti-Hole Binomial Edge Ideals (*JLMS* 2026) — *Complete Odd Anti-Hole Family & Table 1 Resolutions*
+- **Source:** Adam LaClair & Jason McCullough, Section 7 (`\label{sec:further_questions}`) & Table 1 (`\label{table:results}`), *Journal of the London Mathematical Society* **113** (2026), no. 2, e70474 (`DOI: 10.1112/jlms.70474`, `arXiv:2601.15403v2`)
+- **In plain terms:** LaClair and McCullough classified $F$-purity of binomial edge ideals at characteristic $2$ and ruled out every graph containing an asteroidal triple in all characteristics, leaving open the four "co-regular" Gallai families (odd anti-holes $`\overline{C_{2\ell+1}}`$ and the `co-XF` families) in odd prime characteristics $`p \ge 3`$.
+- **Result:** Proved that **every** odd anti-hole $`\overline{C_{2\ell+1}}`$ ($`\ell \ge 2`$) defines an $F$-pure binomial edge ideal in **every** odd prime characteristic $`p \ge 3`$ (completely characterizing odd anti-holes across all characteristics: $F$-pure iff $p$ is odd) via an explicit closed-form Fedder witness $`h = Y \cdot G(z)`$ gluing a universal 3-variable local section $`P_p`$. Additionally resolved all three remaining Table 1 `co-XF` entries — $`\mathrm{co\text{-}XF}_1^3`$, $`\mathrm{co\text{-}XF}_5^3`$, and $`\mathrm{co\text{-}XF}_6^2`$ — showing all are **not** $F$-pure at both $`p = 5`$ and $`p = 7`$.
+- **Verification:** `15` standalone zero-Mathlib Lean 4 core-lemma theorems (`0` warnings, `0` `sorry`, `0` custom axioms, certifying the universal odd-prime local-section bounds, universal face gluing, hockey-stick prime divisibility, global lift bound, and exact $`((\mathrm{co\text{-}XF}_5^3)_1 \setminus \{1\}) = \mathrm{co\text{-}XF}_1^3`$ identity), zero-trust direct polynomial cofactor certificates $`h \cdot f_e = \sum q_f f_f^p`$ in $`\mathbb{F}_p[x, y]`$ for $`\overline{C_5}`$ ($`p = 3, 5, 7`$), $`\overline{C_7}`$ ($`p = 3, 5, 7`$), $`\overline{C_9}`$ ($`p = 3`$), local $`P_p`$ checks up to $`p = 31`$, full unreduced (`--nosym`) C++17 token-component certification up to `2,473,325` monomials, and `8/8` Red-Beam / sensitivity controls.
+- **Repository:** [laclair-mccullough-odd-antiholes-fpure](https://github.com/pranavbijwe/laclair-mccullough-odd-antiholes-fpure)
 
 ---
 
