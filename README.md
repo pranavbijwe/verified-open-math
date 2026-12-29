@@ -2,9 +2,9 @@
 
 **Author:** Pranav Bijwe  
 **License:** MIT (`LICENSE`)  
-**Last Updated:** December 26, 2026
+**Last Updated:** December 29, 2026
 
-This repository is the canonical master index of **42 undefeated, independently verified** mathematical results — **28 completely closed open problems**, **6 major partial closures**, and **8 certified world records & exact boundary extensions** — produced in an AI-assisted mathematical discovery and formal-verification workflow on a single consumer laptop (Apple M5, 16 GB RAM).
+This repository is the canonical master index of **43 undefeated, independently verified** mathematical results — **29 completely closed open problems**, **6 major partial closures**, and **8 certified world records & exact boundary extensions** — produced in an AI-assisted mathematical discovery and formal-verification workflow on a single consumer laptop (Apple M5, 16 GB RAM).
 
 Entries are organized by **mathematical prominence, venue prestige, and broad significance**, with flagship breakthroughs on classic problems and top-tier journals highlighted first and narrower specialist resolutions cataloged below.
 
@@ -21,7 +21,7 @@ Every repository in this registry ships with:
 
 ---
 
-## I. Flagship Highlights: Classic Problems & Top-Tier Journals (16 Repositories)
+## I. Flagship Highlights: Classic Problems & Top-Tier Journals (17 Repositories)
 
 Headline resolutions of published open problems in flagship journals (*Adv. Math.*, *Trans. AMS*, *Israel J. Math.*, *DCG*, *SIMAX*, *JCTB*, *Proc. AMS*, *Mathematika*, *Combinatorial Theory*, *JMAA*, *Crelle*) and undefeated certified records on iconic multi-decade open problems (Erdős, Moser, Bressan).
 
@@ -136,6 +136,13 @@ Headline resolutions of published open problems in flagship journals (*Adv. Math
 - **Result:** Complete sharp classification: moment positivity is necessary on unbounded-below intervals if and only if $n - m \le 2$.
 - **Verification:** Complete analytic proof + `20` standalone Lean 4 theorems + exact rational verifier.
 - **Repository:** [pales-szostok-crelle-unbounded-classification](https://github.com/pranavbijwe/pales-szostok-crelle-unbounded-classification)
+
+### 17. Limit-Point Spectrum of Maximal Cliques in 3-Paley Graphs (*Proc. AMS* 2025) — *Complete Disproof*
+- **Source:** Greg Martin & Chi Hoi Yip, Section 6, Conjecture `\label{spectrum conj}`, *Proceedings of the American Mathematical Society* **153** (2025), no. 1, 109–124 (`DOI: 10.1090/proc/17035`, `arXiv:2403.04312v2`)
+- **In plain terms:** In generalized $d$-Paley graphs $`GP(q^d, d)`$, Martin and Yip proved that maximal cliques often have normalized sizes clustering near $`0`$ and negative powers $`d^{-j}`$, and conjectured that no other limit points can appear as $`q \to \infty`$.
+- **Result:** Complete disproof for $`d = 3`$ — constructed a strictly increasing sequence of odd prime powers $`q_k = p_k^2 \equiv 1 \pmod{3}`$ and maximal cliques $`C_k \subset GP(q_k^3, 3)`$ with $`|C_k|/q_k \to 1/2 \notin \{0\} \cup \{3^{-j} : j \ge 0\}`$ by combining Martin–Yip's character-sum estimate with the prime number theorem in arithmetic progressions. Replacing $`1/2`$ by any $`\lambda > 0`$ further shows that the $`d = 3`$ limit-point spectrum contains the entire ray $`[0, \infty)`$.
+- **Verification:** `11` standalone zero-Mathlib Lean 4 core-lemma theorems (`0` warnings, `0` `sorry`, `0` custom axioms, certifying the divisibility congruences, strict monotonicity, and exact integer $`k \ge 11`$ thresholds; character-sum inputs and PNT-in-AP proved in `PROOF.md`), exhaustive finite-field clique verifier scanning up to `24,137,569` vertices ($`p = 5, 11, 17`$), and `6/6` planted-error Red-Beam controls.
+- **Repository:** [martin-yip-paley-cliques-disproof](https://github.com/pranavbijwe/martin-yip-paley-cliques-disproof)
 
 ---
 
